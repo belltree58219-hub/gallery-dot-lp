@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111216">
+<title>来場・イベント予約｜GALLERY DOT「AFTER IMAGE」</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="mode-banner" id="modeBanner" hidden>テストモード：予約はギャラリーに送信されません</p>
+
+<header class="rhead">
+  <a class="logo" href="index.html" aria-label="GALLERY DOT 展覧会ページへ戻る"><img src="assets/img/logo.webp" width="600" height="65" alt="GALLERY DOT"></a>
+  <a class="rhead__back" href="index.html">← 展覧会ページへ戻る</a>
+</header>
+
+<main class="wrap rpage" id="main">
+  <h1>来場・イベント予約</h1>
+  <p class="rpage__meta">AFTER IMAGE｜GALLERY DOT 10周年記念展<br>
+    <span data-date="start">12.10</span> — <span data-date="end">12.26</span>（2026）／<span data-text="hours">12:00〜19:00</span>／<span data-text="closed">火曜日</span>休館</p>
+
+  <p class="alert demo-alert" id="formTestNote" hidden><strong>デモ画面です。</strong>入力内容はギャラリーに送信されず、確認メールも届きません。内容はこのブラウザ内にのみ保存されます。実在しない情報で試してください。</p>
+  <p class="alert" id="notAccepting" role="status" hidden>Web予約の受付は準備中です。お問い合わせ：<span data-venue="email">info@gallery-dot.jp</span></p>
+  <div class="alert" id="availError" role="alert" hidden>
+    <p>空き状況を取得できないため、いまは予約に進めません。</p>
+    <button type="button" class="btn btn--ghost" id="retryButton">もう一度読み込む</button>
+  </div>
+
+  <ol class="progress" id="progress"><li class="is-current" aria-current="step">① 入力</li><li>② 確認</li><li>③ 完了</li></ol>
+
+  <form id="reserveForm" novalidate>
+    <div id="stepInput">
+      <h2 tabindex="-1">予約内容の入力</h2>
+      <p class="req-note"><span class="req">必須</span> のついた項目は入力が必要です。1回の予約につき来場日は1日です。</p>
+
+      <div class="field"><label class="field__label" for="date">展示の来場希望日 <span class="req">必須</span></label>
+        <select id="date" name="date" aria-describedby="dateHint err-date"><option value="">選択してください</option></select>
+        <p class="hint" id="dateHint">火曜休館。</p>
+        <p class="error" id="err-date" hidden></p>
+      </div>
+
+      <div class="field"><label class="field__label" for="slot">来場希望時間 <span class="req">必須</span></label>
+        <select id="slot" name="slot" aria-describedby="slotHint err-slot"><option value="">先に来場日を選んでください</option></select>
+        <p class="hint" id="slotHint">30分単位の入場時間帯です。</p>
+        <p class="error" id="err-slot" hidden></p>
+      </div>
+
+      <div class="field"><label class="field__label" for="companions">同伴人数 <span class="req">必須</span></label>
+        <select id="companions" name="companions" aria-describedby="compHint err-companions"></select>
+        <p class="hint" id="compHint">予約者ご本人を除く人数です（最大2名）。</p>
+        <p class="error" id="err-companions" hidden></p>
+      </div>
+
+      <fieldset class="field" aria-describedby="eventHelp err-eventIds"><legend>イベント予約 <span class="hint">（任意）</span></legend>
+        <p class="hint" id="eventHelp">参加するイベントを1つ選べます。展示のみの場合は「イベントに参加しない」のままお進みください。イベントを選ぶと、来場希望日はその開催日になります。Archive Body（12/26）は予約不要・当日観覧可です。</p>
+        <div id="eventOptions"></div>
+        <p class="error" id="err-eventIds" hidden></p>
+      </fieldset>
+
+      <div class="field"><label class="field__label" for="name">氏名 <span class="req">必須</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="50" aria-required="true" aria-describedby="err-name">
+        <p class="error" id="err-name" hidden></p>
+      </div>
+      <div class="field"><label class="field__label" for="email">メールアドレス <span class="req">必須</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="err-email">
+        <p class="error" id="err-email" hidden></p>
+      </div>
+      <div class="field"><label class="field__label" for="phone">電話番号 <span class="req">必須</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" aria-required="true" aria-describedby="phoneHint err-phone">
+        <p class="hint" id="phoneHint">ハイフンありでも、なしでも入力できます。</p>
+        <p class="error" id="err-phone" hidden></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="policy"><p>キャンセルをご希望の場合は、来場当日までにメールにてご連絡ください。</p><p>10周年記念マグカップは、来場日の10日前までに事前予約し、当日来場してQRチェックインを完了した方全員に1人1点進呈します。展示の予約は10日前を過ぎてもできますが、マグの対象外となります。</p></div>
+
+      <div class="field">
+        <p><a class="textlink textlink--ui" href="privacy.html" target="_blank" rel="noopener noreferrer">個人情報の取扱い・利用規約を読む（別タブ）</a></p>
+        <label class="choice"><input type="checkbox" id="terms" name="terms" aria-required="true" aria-describedby="err-terms"><span>個人情報の取扱いに同意する <span class="req">必須</span></span></label>
+        <p class="error" id="err-terms" hidden></p>
+      </div>
+      <button type="submit" class="btn btn--primary" id="toConfirm">入力内容を確認する →</button>
+    </div>
+
+    <div id="stepConfirm" hidden>
+      <h2 tabindex="-1">入力内容の確認</h2>
+      <p class="alert demo-alert" id="confirmTestNote" hidden>デモ画面です。「送信」を押しても、ギャラリーには送信されません。</p>
+      <dl class="summary" id="confirmList"></dl>
+      <p class="error error--box" id="submitError" role="alert" tabindex="-1" hidden></p>
+      <button type="submit" class="btn btn--primary" id="submitButton">この内容で予約する</button>
+      <button type="button" class="btn btn--ghost" id="backButton">入力画面に戻る</button>
+    </div>
+  </form>
+
+  <div id="stepDone" hidden>
+    <h2 id="doneTitle" tabindex="-1"></h2>
+    <p id="doneLead"></p>
+    <p id="doneSummary" class="alert"></p>
+    <div id="ticketBox"></div>
+    <button type="button" class="btn btn--ghost" id="restartButton">別の日の予約を入力する</button>
+  </div>
+
+  <p class="back-link"><a class="rhead__back" href="index.html">← 展覧会ページへ戻る</a></p>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script src="js/api.js"></script>
+<script src="js/reserve.js"></script>
+</body>
+</html>
