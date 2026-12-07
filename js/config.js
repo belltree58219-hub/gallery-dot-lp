@@ -5,9 +5,9 @@
  */
 window.GD_CONFIG = {
   /* ───── 接続設定 ───── */
-  mode: "test",          // "test"（テスト表示・ブラウザ内保存） / "production"（本番）
+  mode: "production",          // "test"（テスト表示・ブラウザ内保存） / "production"（本番）
   gasUrl: "https://script.google.com/macros/s/AKfycbxSxoLthj9KvS8j6QjtKZ2LVOuMjIEAKDM9XBYmQ7t9UDmS1l1fuLCEKn4pmsInYRK9/exec",            // [要確認] GASウェブアプリのURL（https://script.google.com/macros/s/…/exec）
-  legalReady: false,     // privacy.html の本文を確定したら true（false の間は本番受付をしません）
+  legalReady: true,     // privacy.html の本文を確定したら true（false の間は本番受付をしません）
   lineUrl: null,         // [要確認] LINE友だち追加URL（https://lin.ee/…）
   xUrl: null,            // [要確認] XアカウントURL（https://x.com/…）
   instagramUrl: null,    // [要確認] InstagramアカウントURL（https://www.instagram.com/…）
