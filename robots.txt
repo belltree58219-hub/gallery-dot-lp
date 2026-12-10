@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://belltree58219-hub.github.io/gallery-dot-lp/sitemap.xml

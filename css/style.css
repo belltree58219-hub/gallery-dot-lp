@@ -51,15 +51,9 @@ small { font-size: 13px; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* ヘッダー */
-.header { position: absolute; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; max-width: 960px; margin: 0 auto; padding: 8px 12px 8px 20px; }
+.header { position: absolute; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; min-height: 64px; max-width: 960px; margin: 0 auto; padding: 8px 12px 8px 20px; }
 .logo { display: flex; align-items: center; min-height: 44px; }
 .logo img { width: 164px; filter: drop-shadow(0 1px 4px rgba(0,0,0,.8)); }
-.menu-button { width: 48px; height: 48px; padding: 12px; background: rgba(17,18,22,.55); border: 0; border-radius: 8px; cursor: pointer; }
-.menu-button span { display: block; height: 1px; background: #fff; margin: 6px 0; }
-.menu { position: absolute; top: 64px; right: 12px; width: min(320px, calc(100% - 24px)); max-height: calc(100vh - 100px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px 16px; }
-.menu a:not(.btn) { display: flex; align-items: center; min-height: 48px; text-decoration: none; border-bottom: 1px solid var(--line); }
-.menu .btn { margin-top: 16px; font-size: 19px; padding-inline: 8px; }
-
 /* ヒーロー：390×844 で主CTAまで初期表示に収める */
 .hero { padding-bottom: 32px; }
 .hero__visual { position: relative; height: clamp(240px, calc(100vh - 380px), 520px); height: clamp(240px, calc(100svh - 380px), 520px); overflow: hidden; }
@@ -102,7 +96,7 @@ small { font-size: 13px; }
 .event .textlink { min-height: 44px; font-size: 14px; }
 .status { display: inline-block; align-self: flex-start; margin: 0; padding: 0 10px; border: 1px solid currentColor; border-radius: 99px; font-size: 13px; line-height: 1.9; }
 .status::before { content: "●"; margin-right: 4px; font-size: 10px; }
-.status--open { color: #6fe0a8; }
+.status--open { color: var(--text); }
 .status--few { color: #ffd75e; }
 .status--closed { color: var(--error); }
 .status--soon { color: #b8b9c1; }
@@ -323,8 +317,20 @@ input[type=text], input[type=email], input[type=tel], select { width: 100%; heig
 .rpage .back-link { display: flex; justify-content: center; margin-top: 24px; }
 .demo-alert { border-color: #ffd75e; }
 
+/* SP：FVの背景を縦長にし、下部の文字を写真の暗い床に重ねる */
+@media (max-width: 767px) {
+  .hero__visual { height: clamp(500px, calc(100vh - 170px), 640px); height: clamp(500px, calc(100svh - 170px), 640px); }
+  .hero__visual::after { background: linear-gradient(rgba(17,18,22,.45), transparent 18%, transparent 58%, rgba(17,18,22,.65) 76%, var(--bg)); }
+  .hero__body { margin-top: -160px; }
+}
 @media (max-width: 767px) and (max-height: 600px) {
+  .hero__visual { height: 376px; }
+}
+/* スマホ横向き：高さが足りないため従来の低いFVのまま */
+@media (max-width: 767px) and (max-height: 600px) and (orientation: landscape) {
   .hero__visual { height: 190px; }
+  .hero__visual::after { background: linear-gradient(rgba(17,18,22,.45), transparent 22%, transparent 70%, var(--bg)); }
+  .hero__body { margin-top: -40px; }
 }
 
 @media (min-width: 768px) {

@@ -1,4 +1,4 @@
-/* 画面表示：開催情報、イベントカード、作家、FAQ、メニュー、追従CTA */
+/* 画面表示：開催情報、イベントカード、作家、FAQ、追従CTA */
 (function () {
   "use strict";
   var C = window.GD_CONFIG, GD = window.GD, el = GD.el;
@@ -159,19 +159,6 @@
       GD.track("cta_click", { position: a.getAttribute("data-position") });
     });
   });
-
-  /* メニュー */
-  var btn = document.getElementById("menuButton"), nav = document.getElementById("menu");
-  function setMenu(open, restore) {
-    btn.setAttribute("aria-expanded", String(open));
-    btn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-    nav.hidden = !open;
-    if (!open && restore) btn.focus();
-  }
-  btn.addEventListener("click", function () { setMenu(nav.hidden); });
-  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !nav.hidden) setMenu(false, true); });
-  document.addEventListener("click", function (e) { if (!nav.hidden && !e.target.closest(".header")) setMenu(false); });
 
   /* 追従CTA：ヒーローCTAが画面上に出た後に表示。予約とフッターが見える間は隠す */
   var sticky = document.getElementById("stickyCta");
