@@ -2,14 +2,16 @@
   --bg: #111216; --accent: #E34F70; --text: #fff;
   --panel: #1b1c22; --line: #34363f; --sub: #c9cad1; --error: #ff9db0;
   --secondary: #5A5F68; --link: #3AA7C9; /* 10周年パレット：線・補助色 / リンク・UI */
-  --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --mincho: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.8 "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif; overflow-wrap: anywhere; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.8 "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif; overflow-wrap: anywhere; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2 { font-weight: 400; line-height: 1.5; margin: 0 0 16px; }
+.nb { display: inline-block; } /* 見出しの改行を文節の切れ目にする */
+h2 { text-wrap: balance; } /* 狭い画面で見出しの最終行が1文字にならないように */
 h1 { font-family: var(--mincho); font-size: 32px; letter-spacing: .05em; }
 h2 { font-size: 24px; letter-spacing: .04em; }
 h3 { font-size: 18px; line-height: 1.6; margin: 0 0 8px; }
@@ -359,6 +361,26 @@ input[type=text], input[type=email], input[type=tel], select { width: 100%; heig
   .benefit .two-col { align-items: center; }
   .benefit img { margin: 0; }
 }
+
+/* SNS：文字ではなくアイコン表示（読み上げ用の名前は .sr-only） */
+.footer__sns a svg { display: block; }
+.footer__sns a[href]:hover { color: var(--link); }
+.footer__sns a.is-pending { opacity: .55; }
+.footer__sns .pending-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* アニメーション：FVは読み込み時に静かに現れ、他は画面に入ると浮かび上がる */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes heroSettle { from { transform: scale(1.07); } to { transform: scale(1); } }
+.hero__visual img { animation: heroSettle 2.6s ease-out backwards; }
+.hero__kicker, .hero__title, .hero__copy, .hero .dates, #heroCta { animation: fadeUp .9s ease-out backwards; }
+.hero__kicker { animation-delay: .15s; }
+.hero__title { animation-delay: .35s; }
+.hero__copy { animation-delay: .6s; }
+.hero .dates { animation-delay: .8s; }
+#heroCta { animation-delay: 1s; }
+.js-reveal [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 1s ease-out, transform 1s ease-out; }
+.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+.js-reveal [data-reveal-late] { transition-delay: .2s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

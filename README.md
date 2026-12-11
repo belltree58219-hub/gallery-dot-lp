@@ -84,3 +84,5 @@ HTML / CSS / Vanilla JavaScript。ビルドは不要です。
 - `privacy.html` の本文を主催者が確認したか
 - 住所・電話番号・メールアドレスが正式なものか（`js/config.js` と `index.html`）
 - 「詳細は準備中」「（準備中）」と表示される項目をそのまま公開してよいか
+- SNSアイコン（Instagram・LINE・X・公式HP）は、`js/config.js` にURLが入るまで押せない状態（薄い表示）です
+- フォント（Noto Serif JP・Noto Sans JP）を Google Fonts から読み込んでいます。外部サービスへの通信が発生するため、`privacy.html` への記載の要否を主催者が確認してください

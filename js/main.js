@@ -137,6 +137,13 @@
       });
     }, { threshold: 0.25 });
     artistList.querySelectorAll(".artist").forEach(function (li) { io.observe(li); });
+    /* コンセプト画像・特典画像・ギャラリー写真：画面に入ったら浮かび上がる */
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io2.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll("[data-reveal]").forEach(function (n) { io2.observe(n); });
   })();
 
   /* イベントの受付状況をサーバー（本番）から取得して反映。取得できなければ設定値のまま */
