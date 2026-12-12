@@ -43,7 +43,12 @@
 <!-- ① ヒーロー -->
 <section class="hero" id="top" aria-labelledby="heroTitle">
   <div class="hero__visual">
-    <img src="assets/img/hero.webp" width="800" height="1082" alt="光の軌跡が空間に浮かぶインスタレーション" fetchpriority="high">
+    <!-- FVスライド：5人の作家の作品を順にフェード表示（js/main.js の initHeroSlider） -->
+    <img class="hero__slide is-active" src="assets/img/hero.webp" width="800" height="1082" alt="NORI《Echo Pendulum》：光の軌跡が空間に浮かぶインスタレーション" fetchpriority="high" style="object-position:50% 38%">
+    <img class="hero__slide" src="assets/img/hero-orihara.webp" width="364" height="504" alt="折原 柚衣《Afterglow #07》" decoding="async" aria-hidden="true" style="object-position:50% 50%">
+    <img class="hero__slide" src="assets/img/artist-saeki.webp" width="900" height="1350" alt="佐伯 凛《weave_ghost 3》" decoding="async" aria-hidden="true" style="object-position:50% 45%">
+    <img class="hero__slide" src="assets/img/artist-sakai.webp" width="900" height="600" alt="境 直斗《After Silence》" decoding="async" aria-hidden="true" style="object-position:50% 50%">
+    <img class="hero__slide hero__slide--light" src="assets/img/artist-hanna.webp" width="900" height="1350" alt="Hanna K.《Residual Bodies》" decoding="async" aria-hidden="true" style="object-position:50% 50%">
   </div>
   <div class="hero__body wrap">
     <h1 id="heroTitle">

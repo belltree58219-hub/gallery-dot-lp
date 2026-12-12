@@ -192,3 +192,46 @@
     }, { passive: true });
   }
 })();
+
+/* FVスライド：作品を6秒ごとにクロスフェード（横スライドなし）。読み込み失敗の画像は順番から外す */
+(function () {
+  "use strict";
+  var box = document.querySelector(".hero__visual");
+  if (!box) return;
+  var all = Array.prototype.slice.call(box.querySelectorAll(".hero__slide"));
+  var slides = all.slice(), cur = 0, timer = null, INTERVAL = 6000;
+  if (all.length < 2) return;
+
+  function show(i) {
+    slides.forEach(function (s, k) {
+      var on = k === i;
+      s.classList.toggle("is-active", on);
+      s.setAttribute("aria-hidden", on ? "false" : "true");
+    });
+    cur = i;
+  }
+  function next() { if (slides.length > 1) show((cur + 1) % slides.length); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() {
+    stop();
+    if (slides.length > 1 && !document.hidden && !reduce) timer = setInterval(next, INTERVAL);
+  }
+  function drop(img) {
+    var k = slides.indexOf(img);
+    if (k < 0) return;
+    var wasActive = k === cur;
+    slides.splice(k, 1);
+    img.classList.remove("is-active");
+    if (!slides.length) return;
+    if (k < cur) cur--;
+    if (wasActive) show(cur % slides.length);
+  }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  all.forEach(function (img) {
+    img.addEventListener("error", function () { drop(img); });
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) drop(img);
+  });
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+  start();
+})();
